@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/index/index"
+
+
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "小南护士",
+    "navigationBarTextStyle": "black"
+  },
+  "permission": {
+    "scope.record": {
+      "desc": "请允许录音以进行对话"
+    }
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

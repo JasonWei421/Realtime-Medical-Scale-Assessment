@@ -1,0 +1,98 @@
+/* pages/index/index.wxss */
+page {
+  height: 100vh;
+  background-color: #f5f5f5;
+  overflow: hidden; 
+}
+.container { height: 100%; width: 100%; position: relative; }
+
+/* ================= 入口界面样式 ================= */
+.entry-box { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 60rpx; padding-bottom: 200rpx; box-sizing: border-box;}
+.entry-title { font-size: 44rpx; font-weight: bold; margin-bottom: 60rpx; color: #333; }
+.entry-btn { width: 70% !important; height: 140rpx; font-size: 40rpx; font-weight: bold; border-radius: 20rpx; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 10rpx 20rpx rgba(0,0,0,0.15); }
+.btn-blue { background-color: #1890ff; }
+.btn-green { background-color: #07c160; }
+
+/* ================= 1. 主控面板 (Dashboard) ================= */
+.dashboard-box { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; padding: 40rpx; box-sizing: border-box; }
+.top-section { width: 100%; height: 35%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.status-text { font-size: 36rpx; font-weight: bold; margin-bottom: 30rpx; }
+.main-btn { width: 70% !important; height: 180rpx; background-color: #07c160; color: white; font-size: 50rpx; font-weight: bold; border-radius: 30rpx; display: flex; align-items: center; justify-content: center; box-shadow: 0 10rpx 20rpx rgba(7, 193, 96, 0.3); }
+.middle-section { width: 100%; height: 30%; display: flex; align-items: center; justify-content: center; }
+.sub-btn { width: 240rpx !important; height: 240rpx; border-radius: 50%; background-color: #ffc300; font-size: 44rpx; font-weight: bold; display: flex; align-items: center; justify-content: center; padding: 0; box-shadow: 0 10rpx 20rpx rgba(255, 195, 0, 0.3); }
+.bottom-section { width: 95%; height: 20%; display: flex; justify-content: space-between; }
+.action-btn { width: 48% !important; height: 120rpx; background-color: #e0e0e0; color: #999; font-size: 34rpx; font-weight: bold; border-radius: 20rpx; display: flex; align-items: center; justify-content: center; }
+.btn-active { background-color: #1890ff !important; color: white !important; }
+
+/* 悬浮返回按钮 (仅用于对话模式) */
+.back-btn-float { position: absolute; top: 30rpx; left: 30rpx; z-index: 100; font-size: 32rpx; color: #555; font-weight: bold; background-color: rgba(255, 255, 255, 0.8); padding: 10rpx 25rpx; border-radius: 30rpx; border: 1rpx solid #ddd; display: flex; align-items: center; justify-content: center; }
+
+/* ================= 🔥🔥🔥 2. 选择模式 (单题流重构版) 🔥🔥🔥 ================= */
+.scale-box { width: 100%; height: 100%; background-color: #f5f5f5; display: flex; flex-direction: column; }
+
+/* 顶部导航栏 (水平对齐) */
+.scale-header-bar {
+    height: 100rpx; width: 100%; display: flex; align-items: center; justify-content: space-between;
+    background: white; border-bottom: 1rpx solid #eee; padding: 0 20rpx; box-sizing: border-box;
+}
+.header-left-btn {
+    font-size: 28rpx; color: #555; background: #f0f0f0; padding: 10rpx 24rpx; border-radius: 30rpx;
+}
+.header-title { font-size: 34rpx; font-weight: bold; color: #333; }
+.header-right-placeholder { width: 100rpx; /* 占位，平衡左侧按钮宽度 */ }
+
+/* 题目容器 */
+.single-question-container {
+    flex: 1; padding: 30rpx; box-sizing: border-box; display: flex; flex-direction: column;
+}
+
+/* 题目内导航 (上一题 / 进度 / 跳过) */
+.question-nav {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 30rpx;
+}
+.nav-text-btn { font-size: 30rpx; color: #1890ff; font-weight: bold; padding: 10rpx; }
+.skip-btn { color: #999; }
+.nav-progress { font-size: 28rpx; color: #666; font-weight: bold; }
+
+/* 大号题目卡片 */
+.question-card-large {
+    background: white; border-radius: 20rpx; padding: 40rpx; box-shadow: 0 5rpx 20rpx rgba(0,0,0,0.05);
+    flex: 1; /* 撑满剩余空间，更有沉浸感 */
+}
+.question-text-large { 
+    font-size: 38rpx; font-weight: bold; color: #333; margin-bottom: 60rpx; line-height: 1.5; 
+}
+.options-container { display: flex; flex-direction: column; gap: 30rpx; }
+.option-btn-large {
+    width: 100% !important; font-size: 32rpx; color: #666; background-color: #f8f8f8;
+    border: 1rpx solid #eee; border-radius: 16rpx; padding: 30rpx; text-align: left; line-height: 1.4;
+}
+.opt-active { background-color: #e6f7ff !important; color: #1890ff !important; border-color: #1890ff !important; font-weight: bold; }
+
+
+/* ================= 3. 其他通用样式 (聊天、弹窗) ================= */
+.chat-full-screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #f2f2f2; z-index: 1000; display: flex; flex-direction: column; }
+.close-float-btn { position: absolute; top: 100rpx; right: 30rpx; width: 60rpx; height: 60rpx; background: rgba(0,0,0,0.4); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40rpx; z-index: 1001; }
+.chat-header { height: 160rpx; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20rpx; color: #999; font-size: 24rpx; background: #f2f2f2; }
+.chat-list { flex: 1; height: 0; width: 100%; padding: 20rpx; box-sizing: border-box; }
+.chat-row { display: flex; margin-bottom: 30rpx; align-items: flex-start; }
+.row-left { flex-direction: row; }
+.row-right { flex-direction: row-reverse; }
+.avatar { width: 80rpx; height: 80rpx; background: white; border-radius: 10rpx; display: flex; align-items: center; justify-content: center; font-size: 40rpx; box-shadow: 0 2rpx 5rpx rgba(0,0,0,0.1); }
+.bubble { max-width: 65%; padding: 20rpx; border-radius: 10rpx; font-size: 30rpx; position: relative; margin: 0 20rpx; word-wrap: break-word; }
+.bubble-white { background: white; color: #333; }
+.bubble-green { background: #95ec69; color: black; }
+.chat-footer { height: 120rpx; display: flex; align-items: center; justify-content: center; background: #f7f7f7; border-top: 1rpx solid #e5e5e5; padding-bottom: env(safe-area-inset-bottom); }
+
+.modal-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.7); z-index: 2000; display: flex; align-items: center; justify-content: center; }
+.modal-content { width: 85%; max-height: 80vh; height: 80vh; background-color: #fff; border-radius: 24rpx; display: flex; flex-direction: column; position: relative; padding: 30rpx; box-sizing: border-box; }
+.close-btn-top { position: absolute; top: 10rpx; right: 20rpx; width: 60rpx; height: 60rpx; line-height: 60rpx; text-align: center; font-size: 50rpx; color: #ccc; z-index: 1000; font-weight: bold; }
+.modal-header { height: 80rpx; line-height: 80rpx; text-align: center; font-size: 36rpx; font-weight: bold; border-bottom: 1rpx solid #eee; flex-shrink: 0; }
+.modal-body { flex: 1; height: 0; width: 100%; margin: 20rpx 0; background: #f8f8f8; border-radius: 10rpx; padding: 20rpx; box-sizing: border-box; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.text-log { margin-bottom: 25rpx; border-bottom: 1rpx dashed #eee; padding-bottom: 15rpx; line-height: 1.6; }
+.report-line { margin: 15rpx 0; font-size: 30rpx; border-bottom: 1px solid #eee; padding-bottom: 10rpx; }
+.report-box { background-color: #eefdf4; padding: 25rpx; margin-top: 20rpx; border-radius: 10rpx; color: #333; line-height: 1.6; }
+.bold { font-weight: bold; color: #333; }
+.modal-footer-fixed { height: auto; min-height: 100rpx; display: flex; align-items: center; justify-content: center; border-top: 1rpx solid #eee; flex-shrink: 0; margin-top: 10rpx; padding-top: 20rpx; padding-bottom: calc(20rpx + env(safe-area-inset-bottom)); }
+.btn-download-outline { width: 90%; height: 88rpx; line-height: 88rpx; background-color: #ffffff; color: #333; border: 2rpx solid #e0e0e0; border-radius: 44rpx; font-size: 28rpx; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+.btn-download-primary { width: 90% !important; height: 90rpx; line-height: 90rpx; background-color: #07c160; color: white; border-radius: 45rpx; font-size: 32rpx; font-weight: bold; display: flex; align-items: center; justify-content: center; box-shadow: 0 6rpx 15rpx rgba(7, 193, 96, 0.35); }

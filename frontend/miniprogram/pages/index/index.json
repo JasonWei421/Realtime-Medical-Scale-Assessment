@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "AI智能医疗访谈助手",
+  "usingComponents": {
+    "cloud-tip-modal": "/components/cloudTipModal/index"
+  }
+}

@@ -1,0 +1,140 @@
+<view class="container">
+
+<view class="entry-box" wx:if="{{isEntryView}}">
+  <view class="entry-title">请选择模式</view>
+  <button class="entry-btn btn-blue" bindtap="onTapModeSelection">选择模式</button>
+  <button class="entry-btn btn-green" bindtap="onTapModeDialogue">对话模式</button>
+</view>
+
+
+<view class="scale-box" wx:if="{{showScaleView}}">
+  
+  <view class="scale-header-bar">
+     <view class="header-left-btn" bindtap="onTapBackToEntry">↩ 退出</view>
+     <view class="header-title">{{scaleData.scale_title || '评估量表'}}</view>
+     <view class="header-right-placeholder"></view> </view>
+
+  <view class="single-question-container">
+    
+    <view class="question-nav">
+       <view class="nav-text-btn" 
+             style="visibility: {{currentQuestionIndex > 0 ? 'visible' : 'hidden'}}"
+             bindtap="onTapPrevQuestion">
+             <text>⬅ 上一题</text>
+       </view>
+       
+       <view class="nav-progress">
+          {{currentQuestionIndex + 1}} / {{scaleData.questions.length}}
+       </view>
+       
+       <view class="nav-text-btn skip-btn" bindtap="onTapSkipQuestion">
+          <text>跳过 ➡</text>
+       </view>
+    </view>
+
+    <view class="question-card-large">
+        <view class="question-text-large">
+          {{scaleData.questions[currentQuestionIndex].text}}
+        </view>
+        
+        <view class="options-container">
+          <block wx:for="{{scaleData.questions[currentQuestionIndex].options}}" 
+                 wx:key="label" 
+                 wx:for-item="opt">
+            <button 
+              class="option-btn-large {{answers[scaleData.questions[currentQuestionIndex].id] === opt.score ? 'opt-active' : ''}}"
+              bindtap="onTapOption"
+              data-qid="{{scaleData.questions[currentQuestionIndex].id}}"
+              data-score="{{opt.score}}">
+              {{opt.content}} ({{opt.score}}分)
+            </button>
+          </block>
+        </view>
+    </view>
+
+  </view>
+</view>
+
+
+<view class="dashboard-box" wx:if="{{!isEntryView && !showChatView && !showScaleView}}">
+  
+  <view class="back-btn-float" bindtap="onTapBackToEntry">↩ 返回</view>
+  
+  <view class="top-section">
+    <view class="status-text">{{statusText}}</view>
+    <button class="main-btn" bindtap="onTapMainBtn">{{status === 1 ? '回到对话' : '开始'}}</button>
+  </view>
+
+  <view class="middle-section">
+    <button class="sub-btn" style="{{isPaused ? 'background-color: #07c160; color: white;' : ''}}" bindtap="onTapPause">{{isPaused ? '继 续' : '暂 停'}}</button>
+  </view>
+
+  <view class="bottom-section">
+    <button class="action-btn {{messages.length > 0 ? 'btn-active' : ''}}" bindtap="onTapViewChat">查看对话</button>
+    <button class="action-btn {{hasFiles ? 'btn-active' : ''}}" bindtap="onTapViewReport">查看报告</button>
+  </view>
+
+</view>
+
+
+<view class="chat-full-screen" wx:if="{{!isEntryView && showChatView}}">
+  <view class="close-float-btn" bindtap="onTapCloseChat">×</view>
+  <view class="chat-header">{{status===1 ? (isPaused ? '已暂停' : '正在聆听...') : '历史记录'}}</view>
+  <scroll-view class="chat-list" scroll-y="true" scroll-into-view="{{scrollId}}" scroll-with-animation="true">
+    <block wx:for="{{messages}}" wx:key="index">
+      <view id="msg-{{index}}" class="chat-row {{item.role === 'bot' ? 'row-left' : 'row-right'}}">
+        <view class="avatar">{{item.role === 'bot' ? '👩‍⚕️' : '👴'}}</view>
+        <view class="bubble {{item.role === 'bot' ? 'bubble-white' : 'bubble-green'}}">{{item.content}}</view>
+      </view>
+    </block>
+    <view style="height: 180rpx;"></view>
+  </scroll-view>
+  <view class="chat-footer" wx:if="{{status === 1}}">
+    <button size="mini" type="warn" bindtap="onTapPause" style="width: 200rpx;">{{isPaused ? '继续' : '暂停'}}</button>
+  </view>
+</view>
+
+
+<view class="modal-mask" wx:if="{{showReportModal}}" catchtouchmove="true">
+  <view class="modal-content">
+    <view class="close-btn-top" bindtap="closeModal">×</view>
+    <view class="modal-header">评估报告</view>
+    <scroll-view class="modal-body" scroll-y="true">
+      <block wx:if="{{reportData}}">
+        <view class="report-line"><text class="bold">姓名：</text>{{reportData.patient_info.name || '未获取'}}</view>
+        <view class="report-line">
+          <text class="bold">总分：</text>
+          <text style="color: #07c160; font-weight: bold;">{{reportData.total_score !== null ? reportData.total_score + ' 分' : '未完成'}}</text>
+        </view>
+        <view class="report-box">
+          <view class="bold">建议：</view>
+          <view>{{reportData.summary || '暂无'}}</view>
+        </view>
+        <view style="margin: 40rpx 0;" wx:if="{{hasFiles}}">
+           <button class="btn-download-primary" bindtap="onTapDownloadReport">📥 下载报告</button>
+        </view>
+      </block>
+      <block wx:else><view style="text-align:center;color:#999;padding:20px;">生成中...</view></block>
+    </scroll-view>
+  </view>
+</view>
+
+<view class="modal-mask" wx:if="{{showChatModal}}" catchtouchmove="true">
+  <view class="modal-content">
+    <view class="close-btn-top" bindtap="closeModal">×</view>
+    <view class="modal-header">对话记录</view>
+    <scroll-view class="modal-body" scroll-y="true"> 
+      <block wx:for="{{messages}}" wx:key="index">
+        <view class="text-log">
+          <text class="bold">[{{item.role==='bot'?'小南':'我'}}]: </text>
+          <text>{{item.content}}</text>
+        </view>
+      </block>
+    </scroll-view>
+    <view class="modal-footer-fixed">
+       <button class="btn-download-outline" bindtap="onTapDownloadLog">📥 下载记录</button>
+    </view>
+  </view>
+</view>
+
+</view>

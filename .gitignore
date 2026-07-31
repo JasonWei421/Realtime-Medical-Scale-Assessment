@@ -1,0 +1,27 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Environment and generated runtime files
+.env
+backend/.env
+logs/
+backend/logs/
+
+# IDE/editor
+.idea/
+.idea/**
+.vscode/
+
+# WeChat Mini Program / Node
+frontend/node_modules/
+frontend/project.private.config.json
+frontend/miniprogram_npm/
+
+# OS files
+.DS_Store
+Thumbs.db
